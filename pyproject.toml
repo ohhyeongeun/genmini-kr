@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genmini-kr"
+version = "0.1.0"
+description = "VAE, GAN, 확산 모델을 CPU에서 학습하고 같은 기준으로 비교하는 한국어 실습 도구"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ohhyeongeun" }]
+keywords = ["vae", "gan", "diffusion", "generative-models", "pytorch", "education", "korean"]
+dependencies = ["torch>=2.4", "numpy>=1.26", "scikit-learn>=1.5", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "build>=1.2"]
+
+[project.scripts]
+genmini = "genmini.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ohhyeongeun/genmini-kr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
